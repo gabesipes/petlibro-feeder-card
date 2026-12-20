@@ -36,7 +36,7 @@ const KEYS = {
 
 const ALERTS = {
   door_jam:        ["Food door jammed",  "mdi:door-closed-lock",    "error"],
-  food_low:        ["Low food",          "mdi:food-off-outline",    "error"],
+  food_low:        ["Low food",          "mdi:cup-off-outline",    "error"],
   food_refill_due: ["Refill due",        "mdi:silo-outline",        "warning"],
   power_battery:   ["On battery power",  "mdi:power-plug-off",      "warning"],
   battery_low:     ["Backup battery low","mdi:battery-alert",       "warning"],
