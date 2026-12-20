@@ -273,6 +273,9 @@ class PetlibroFeederCard extends HTMLElement {
         e[key] = pe.find((id) => id.startsWith("sensor.") && id.endsWith("_" + key)) ||
                  pe.find((id) => id.startsWith("sensor.") && friendly(id).endsWith(name));
       }
+      // Photo: the image entity Petlibro Local adds once the pet has a photo
+      e.photo = pe.find((id) => id.startsWith("image.") && id.endsWith("_photo")) ||
+                pe.find((id) => id.startsWith("image.") && friendly(id).endsWith("Photo"));
       return { name: d.name_by_user || d.name || "Pet", e };
     }).filter((p) => p.e.eating_visits_today || p.e.last_eating)
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -741,8 +744,11 @@ class PetlibroFeederCard extends HTMLElement {
         if (lastDur && !bad(lastDur)) lastTxt += ` for ${duration(lastDur.state)}`;
       }
       const ateToday = v !== null && v > 0;
+      const photo = s[p.e.photo];
+      const pic = photo && !bad(photo) ? photo.attributes?.entity_picture : "";
       return `<button class="pet" data-action="more-info" data-entity="${p.e.last_eating || p.e.eating_visits_today}">
-        <div class="avatar ${ateToday ? "" : "hungry"}">${esc(p.name.charAt(0).toUpperCase())}</div>
+        <div class="avatar ${ateToday ? "" : "hungry"} ${pic ? "photo" : ""}">${esc(p.name.charAt(0).toUpperCase())}${pic
+          ? `<img src="${esc(pic)}" alt="" onerror="this.parentNode.classList.remove('photo');this.remove()">` : ""}</div>
         <div class="pet-main">
           <div class="pet-name">${esc(p.name)}</div>
           <div class="sub">${esc(lastTxt)}</div>
@@ -866,6 +872,10 @@ ha-icon { --mdc-icon-size: 18px; display: inline-flex; }
 .pet { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 12px; background: var(--pf-tile); }
 .avatar { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700;
   background: color-mix(in srgb, var(--pf-success) 18%, transparent); color: var(--pf-success); }
+.avatar { position: relative; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar.photo.hungry { box-shadow: 0 0 0 2px var(--pf-warning); overflow: visible; }
+.avatar.photo.hungry img { border-radius: 50%; }
 .avatar.hungry { background: color-mix(in srgb, var(--pf-warning) 18%, transparent); color: var(--pf-warning); }
 .pet-main { flex: 1; min-width: 0; }
 .pet-name { font-weight: 600; }
