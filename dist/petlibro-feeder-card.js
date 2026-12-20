@@ -647,7 +647,7 @@ class PetlibroFeederCard extends HTMLElement {
         <button class="round" data-action="step" data-delta="1" ${n >= max || offline ? "disabled" : ""} aria-label="More portions"><ha-icon icon="mdi:plus"></ha-icon></button>
       </div>` : ""}
       <button class="feed ${ui.armed ? "armed" : ""}" data-action="feed" ${offline || ui.busy ? "disabled" : ""}>
-        <ha-icon icon="${ui.armed ? "mdi:gesture-tap" : "mdi:food-drumstick"}"></ha-icon><span>${esc(label)}</span>
+        <ha-icon icon="${ui.armed ? "mdi:gesture-tap" : "mdi:grain"}"></ha-icon><span>${esc(label)}</span>
       </button>
       ${this._config.show_open_door && this._e.open_door ? `<button class="round ghost" data-action="door" ${offline ? "disabled" : ""} title="Open the food door" aria-label="Open the food door"><ha-icon icon="mdi:door-open"></ha-icon></button>` : ""}
     </div>`;
