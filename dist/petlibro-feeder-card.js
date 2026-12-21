@@ -345,6 +345,20 @@ class PetlibroFeederCard extends HTMLElement {
     return f.format(a) === f.format(b);
   }
 
+  // "Skipped today" / "Skipped tomorrow" / "Skipped Wed", like the add-on's
+  // Schedule tab. skipped_until is the end of the skipped run's local day (or
+  // just after the run, for a skip the add-on adds around a DST change), so
+  // the instant before it falls on the day of the run that won't feed.
+  _skipLabel(until) {
+    const end = until ? new Date(until) : null;
+    if (!end || isNaN(end.getTime())) return "Skipping next";
+    const day = new Date(end.getTime() - 1);
+    const now = new Date();
+    if (this._sameLocalDay(day, now)) return "Skipped today";
+    if (this._sameLocalDay(day, new Date(now.getTime() + 86400000))) return "Skipped tomorrow";
+    return `Skipped ${new Intl.DateTimeFormat(this._lang(), { weekday: "short", timeZone: this._tz() }).format(day)}`;
+  }
+
   _todayAbbr() {
     return new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: this._tz() }).format(new Date());
   }
@@ -672,6 +686,7 @@ class PetlibroFeederCard extends HTMLElement {
         portions: Number(a.portions),
         enabled: isOn(en),
         skipped: isOn(sk) || a.skipped === true,
+        skipUntil: a.skipped_until,
         next: a.next_feeding,
         paused: a.schedules_paused === true,
         unavailable: !en || en.state === "unavailable",
@@ -697,7 +712,7 @@ class PetlibroFeederCard extends HTMLElement {
       const isNext = nextTs && p.next && Math.abs(new Date(p.next).getTime() - nextTs) < 60000;
       let status = "";
       if (!p.enabled) status = `<span class="pill">Off</span>`;
-      else if (p.skipped) status = `<span class="pill warning">Skipping next</span>`;
+      else if (p.skipped) status = `<span class="pill warning">${esc(this._skipLabel(p.skipUntil))}</span>`;
       else if (isNext) status = `<span class="pill accent">Next</span>`;
       else if (past) status = `<span class="pill done">Done today</span>`;
       else if (!runsToday) status = `<span class="pill">Not today</span>`;

@@ -10,7 +10,7 @@ A Home Assistant dashboard card for the **PETLIBRO One RFID Smart Feeder**, buil
 - **Alerts:** Low Food, Food Door Jammed, Refill Due, On Battery Power, Backup Battery Low, Desiccant Due and cleaning reminders, shown only while active
 - **Last fed / Next meal:** relative times, how much came out, and a warning if the last feed came out short or failed
 - **Feed now:** a portion stepper (sets *Feed Now Portions*), a Feed button with tap-again confirmation, and an Open Door button
-- **Schedule:** every feeding plan with its time, days and amount, marked Next, Done today, Skipping next or Off, with a Skip Next / Undo button and an Enabled switch
+- **Schedule:** every feeding plan with its time, days and amount, marked Next, Done today, Skipped today / tomorrow or Off, with a Skip Next / Undo button and an Enabled switch
 - **Pets:** for each pet with meal tracking, feeder visits and eating time today, and when it last ate, with the pet's photo when Petlibro Local has one (the pet's *Photo* entity), otherwise its initial
 
 Tapping a tile, chip, alert or pet opens that entity's more-info dialog.
